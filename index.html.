@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة زفاف ملكية</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #996515;
+            --beige: #f5f5dc;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Amiri', serif;
+            background-color: #050505;
+            overflow-x: hidden;
+        }
+
+        /* --- المشهد الأول: البوابة المقفولة --- */
+        #door-scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://pngtree.com/freepng/royal-golden-door-with-intricate-traditional-patterns_20714635.html') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 100;
+            transition: all 2s cubic-bezier(0.7, 0, 0.3, 1);
+            text-align: center;
+        }
+
+        #door-scene h1 {
+            color: var(--gold);
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        #door-scene p {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+
+        .knock-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-size: 1.2rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            border-radius: 50px;
+        }
+
+        .knock-btn:hover {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        /* تأثير فتح البوابة */
+        .door-open-anim {
+            transform: scale(4);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* --- المشهد الثاني: محتوى الدعوة --- */
+        #invitation-content {
+            position: relative;
+            min-height: 100vh;
+            background: #fffdf5;
+            display: none; /* مخفي في الأول */
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+            padding-bottom: 50px;
+        }
+
+        .main-card {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+            background: #fff;
+            box-shadow: 0 0 30px rgba(0,0,0,0.05);
+            border: 1px solid var(--beige);
+        }
+
+        .ornament {
+            width: 100px;
+            margin: 20px auto;
+            filter: sepia(1) saturate(5) hue-rotate(10deg);
+        }
+
+        .names {
+            font-size: 3rem;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .details {
+            font-family: 'Cairo', sans-serif;
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .info-box {
+            border-top: 1px solid var(--beige);
+            border-bottom: 1px solid var(--beige);
+            padding: 20px 0;
+            margin: 30px 0;
+        }
+
+        .map-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #444;
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+
+        /* فورم RSVP */
+        .rsvp-section {
+            margin-top: 40px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="door-scene">
+        <p>Together with their families</p>
+        <h1>AZZAM & MENNA</h1>
+        <p>Invite you to open the door to their celebration</p>
+        <button class="knock-btn" onclick="startExperience()">OPEN</button>
+    </div>
+
+    <div id="invitation-content">
+        <div class="main-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3248/3248161.png" class="ornament" alt="ornament">
+            
+            <p>بِسْمِ اللَّـهِ الرَّحْمَـٰنِ الرَّحِيمِ</p>
+            <div class="names">Ahmed & Sahar</div>
+            <p class="details">يتشرف عائلاتنا بدعوتكم لحضور حفل زفافنا </p>
+            
+            <div class="info-box">
+                <p><strong>التاريخ:</strong> االثلاثاء ، 30 يونيو 2026</p>
+                <p><strong>الوقت:</strong> السابعة مساءً</p>
+                <p><strong>المكان:</strong> Nile Capital Vip Hall</p>
+                <a href="https://maps.app.goo.gl/NyseAFNGNVXKqUnx9">📍 عرض موقع القاعة</a>
+            </div>
+
+            
+            // 1. تشغيل أنيميشن البوابة
+            door.classList.add('door-open-anim');
+
+            // 2. إظهار المحتوى بعد ثانية
+            setTimeout(() => {
+                door.style.display = 'none';
+                content.style.display = 'block';
+                // تفعيل الظهور التدريجي
+                setTimeout(() => {
+                    content.style.opacity = '1';
+                }, 100);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
